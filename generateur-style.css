@@ -85,3 +85,66 @@ body {
     font-size: 14px;
     white-space: pre-wrap; /* Conserve les retours à la ligne */
 }
+
+/* Style du bouton de téléchargement */
+.btn-download {
+    display: block;
+    width: 100%;
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-download:hover {
+    background-color: #5b4bc4;
+}
+
+.btn-retour {
+    display: inline-block;
+    margin-top: 10px;
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.btn-retour:hover {
+    text-decoration: underline;
+}
+
+/* --- OPTIMISATION POUR L'IMPRESSION / PDF --- */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    /* Cache tout ce qui n'est pas le CV à imprimer */
+    .gen-header, 
+    .form-pane, 
+    .btn-download {
+        display: none !important;
+    }
+
+    .generator-container {
+        display: block;
+    }
+
+    .preview-pane {
+        box-shadow: none;
+        padding: 0;
+        border: none;
+    }
+
+    .cv-preview {
+        border: none;
+        padding: 0;
+    }
+}

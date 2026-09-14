@@ -19,11 +19,11 @@
             <h3>Vos Informations</h3>
             <div class="input-group">
                 <label for="inputName">Nom Complet</label>
-                <input type="text" id="inputName" placeholder="Ex: Gabriel Kitoga">
+                <input type="text" id="inputName" placeholder="Ex: Jean Dupont">
             </div>
             <div class="input-group">
                 <label for="inputJob">Poste / Métier</label>
-                <input type="text" id="inputJob" placeholder="Ex: Développeur Web Junior">
+                <input type="text" id="inputJob" placeholder="Ex: Developpeur Full stack">
             </div>
             <div class="input-group">
                 <label for="inputBio">Bio / Résumé</label>
@@ -33,16 +33,19 @@
 
         <!-- Aperçu en direct du CV -->
         <div class="preview-pane">
-            <div class="cv-preview">
+            <div class="cv-preview" id="cvToPrint">
                 <h2 id="prevName">[Votre Nom]</h2>
                 <h4 id="prevJob">[Votre Poste]</h4>
                 <hr>
                 <p id="prevBio">Votre description apparaîtra ici en temps réel...</p>
             </div>
+            
+            <!-- Bouton de téléchargement -->
+            <button id="downloadBtn" class="btn-download">Télécharger mon CV (PDF)</button>
         </div>
     </div>
 
-    <!-- Script de liaison interactive en temps réel -->
+    <!-- Script de liaison interactive et de téléchargement -->
     <script>
         // Récupération des éléments du formulaire et de l'aperçu
         const inputName = document.getElementById('inputName');
@@ -54,7 +57,7 @@
         const inputBio = document.getElementById('inputBio');
         const prevBio = document.getElementById('prevBio');
 
-        // Écouteurs d'événements (keyup = dès qu'on tape une lettre)
+        // Écouteurs d'événements pour la mise à jour en temps réel
         inputName.addEventListener('keyup', (e) => {
             prevName.textContent = e.target.value ? e.target.value : '[Votre Nom]';
         });
@@ -65,6 +68,11 @@
 
         inputBio.addEventListener('keyup', (e) => {
             prevBio.textContent = e.target.value ? e.target.value : 'Votre description apparaîtra ici en temps réel...';
+        });
+
+        // Déclenchement du téléchargement (fenêtre d'impression du navigateur)
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            window.print();
         });
     </script>
 </body>
