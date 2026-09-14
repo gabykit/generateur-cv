@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de CV Interactif</title>
+    <link rel="stylesheet" href="generateur-style.css">
+</head>
+<body>
+
+    <header class="gen-header">
+        <h1>Créez votre CV en direct</h1>
+        <p>Remplissez les champs pour voir la mise en page s'adapter instantanément.</p>
+    </header>
+
+    <div class="generator-container">
+        <!-- Formulaire de saisie -->
+        <div class="form-pane">
+            <h3>Vos Informations</h3>
+            <div class="input-group">
+                <label for="inputName">Nom Complet</label>
+                <input type="text" id="inputName" placeholder="Ex: Gabriel Kitoga">
+            </div>
+            <div class="input-group">
+                <label for="inputJob">Poste / Métier</label>
+                <input type="text" id="inputJob" placeholder="Ex: Développeur Web Junior">
+            </div>
+            <div class="input-group">
+                <label for="inputBio">Bio / Résumé</label>
+                <textarea id="inputBio" rows="3" placeholder="Parlez de vous..."></textarea>
+            </div>
+        </div>
+
+        <!-- Aperçu en direct du CV -->
+        <div class="preview-pane">
+            <div class="cv-preview">
+                <h2 id="prevName">[Votre Nom]</h2>
+                <h4 id="prevJob">[Votre Poste]</h4>
+                <hr>
+                <p id="prevBio">Votre description apparaîtra ici en temps réel...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script de liaison interactive en temps réel -->
+    <script>
+        // Récupération des éléments du formulaire et de l'aperçu
+        const inputName = document.getElementById('inputName');
+        const prevName = document.getElementById('prevName');
+
+        const inputJob = document.getElementById('inputJob');
+        const prevJob = document.getElementById('prevJob');
+
+        const inputBio = document.getElementById('inputBio');
+        const prevBio = document.getElementById('prevBio');
+
+        // Écouteurs d'événements (keyup = dès qu'on tape une lettre)
+        inputName.addEventListener('keyup', (e) => {
+            prevName.textContent = e.target.value ? e.target.value : '[Votre Nom]';
+        });
+
+        inputJob.addEventListener('keyup', (e) => {
+            prevJob.textContent = e.target.value ? e.target.value : '[Votre Poste]';
+        });
+
+        inputBio.addEventListener('keyup', (e) => {
+            prevBio.textContent = e.target.value ? e.target.value : 'Votre description apparaîtra ici en temps réel...';
+        });
+    </script>
+</body>
+</html>

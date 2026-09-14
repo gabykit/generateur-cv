@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+    margin: 0;
+    padding: 20px;
+}
+
+.gen-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.generator-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Panneau de gauche (Formulaire) et de droite (Aperçu) */
+.form-pane, .preview-pane {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.input-group input, .input-group textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: #6c5ce7;
+    outline: none;
+}
+
+/* Style de l'aperçu du CV */
+.cv-preview {
+    background: #fff;
+    border: 1px dashed #6c5ce7;
+    padding: 20px;
+    border-radius: 6px;
+    min-height: 250px;
+}
+
+.cv-preview h2 {
+    margin: 0 0 5px 0;
+    color: #222;
+}
+
+.cv-preview h4 {
+    margin: 0 0 15px 0;
+    color: #6c5ce7;
+    font-weight: normal;
+}
+
+.cv-preview hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.cv-preview p {
+    color: #666;
+    font-size: 14px;
+    white-space: pre-wrap; /* Conserve les retours à la ligne */
+}
