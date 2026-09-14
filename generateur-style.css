@@ -106,19 +106,6 @@ body {
     background-color: #5b4bc4;
 }
 
-.btn-retour {
-    display: inline-block;
-    margin-top: 10px;
-    color: #6c5ce7;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.btn-retour:hover {
-    text-decoration: underline;
-}
-
 /* --- OPTIMISATION POUR L'IMPRESSION / PDF --- */
 @media print {
     body {
