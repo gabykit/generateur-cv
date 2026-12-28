@@ -4,73 +4,232 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Générateur de CV Interactif</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Spectral:wght@600&display=swap">
     <link rel="stylesheet" href="generateur-style.css">
 </head>
 <body>
 
-    <header class="gen-header">
-        <h1>Créez votre CV en direct</h1>
-        <p>Remplissez les champs pour voir la mise en page s'adapter instantanément.</p>
-    </header>
-
     <div class="generator-container">
+
         <!-- Formulaire de saisie -->
         <div class="form-pane">
-            <h3>Vos Informations</h3>
-            <div class="input-group">
-                <label for="inputName">Nom Complet</label>
-                <input type="text" id="inputName" placeholder="Ex: Jean Dupont">
-            </div>
-            <div class="input-group">
-                <label for="inputJob">Poste / Métier</label>
-                <input type="text" id="inputJob" placeholder="Ex: Developpeur Full stack">
-            </div>
-            <div class="input-group">
-                <label for="inputBio">Bio / Résumé</label>
-                <textarea id="inputBio" rows="3" placeholder="Parlez de vous..."></textarea>
-            </div>
+            <header class="gen-header">
+                <h1>Créez votre CV en direct</h1>
+                <p>Remplissez les champs pour voir la mise en page s'adapter instantanément.</p>
+            </header>
+
+            <section class="form-section">
+                <h2>Vos informations</h2>
+                <div class="form-grille">
+                    <div class="input-group">
+                        <label for="inputName">Nom complet</label>
+                        <input type="text" id="inputName" placeholder="Ex : Jean Dupont">
+                    </div>
+                    <div class="input-group">
+                        <label for="inputJob">Poste ou métier</label>
+                        <input type="text" id="inputJob" placeholder="Ex : Développeur web">
+                    </div>
+                    <div class="input-group">
+                        <label for="inputPhone">Téléphone</label>
+                        <input type="tel" id="inputPhone" placeholder="Ex : +243 000 000 000">
+                    </div>
+                    <div class="input-group">
+                        <label for="inputEmail">Email</label>
+                        <input type="email" id="inputEmail" placeholder="Ex : nom@exemple.com">
+                    </div>
+                    <div class="input-group large">
+                        <label for="inputCity">Ville</label>
+                        <input type="text" id="inputCity" placeholder="Ex : Kinshasa">
+                    </div>
+                    <div class="input-group large">
+                        <label for="inputBio">Bio ou résumé</label>
+                        <textarea id="inputBio" rows="4" placeholder="Parlez de vous..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="form-titre">
+                    <h2>Expériences</h2>
+                    <button type="button" class="btn-ajouter" id="addExperience">Ajouter une expérience</button>
+                </div>
+                <div id="listExperiences"></div>
+            </section>
+
+            <section class="form-section">
+                <div class="form-titre">
+                    <h2>Formation</h2>
+                    <button type="button" class="btn-ajouter" id="addFormation">Ajouter une formation</button>
+                </div>
+                <div id="listFormations"></div>
+            </section>
+
+            <section class="form-section">
+                <h2>Compétences et langues</h2>
+                <div class="form-grille">
+                    <div class="input-group large">
+                        <label for="inputSkills">Compétences, séparées par des virgules</label>
+                        <input type="text" id="inputSkills" placeholder="Ex : PHP, MySQL, HTML, CSS">
+                    </div>
+                    <div class="input-group large">
+                        <label for="inputLanguages">Langues, séparées par des virgules</label>
+                        <input type="text" id="inputLanguages" placeholder="Ex : Français, lingala, anglais">
+                    </div>
+                </div>
+            </section>
         </div>
 
         <!-- Aperçu en direct du CV -->
         <div class="preview-pane">
-            <div class="cv-preview" id="cvToPrint">
-                <h2 id="prevName">[Votre Nom]</h2>
-                <h4 id="prevJob">[Votre Poste]</h4>
-                <hr>
-                <p id="prevBio">Votre description apparaîtra ici en temps réel...</p>
+            <div class="preview-contenu">
+                <div class="preview-barre">
+                    <h2>Aperçu</h2>
+                    <button type="button" id="downloadBtn" class="btn-download">Télécharger mon CV (PDF)</button>
+                </div>
+
+                <div class="cv-preview" id="cvToPrint">
+                    <div class="cv-entete">
+                        <h2 id="prevName">[Votre nom]</h2>
+                        <p class="cv-poste" id="prevJob">[Votre poste]</p>
+                        <p class="cv-contact">
+                            <span id="prevPhone">[Téléphone]</span>
+                            <span id="prevEmail">[Email]</span>
+                            <span id="prevCity">[Ville]</span>
+                        </p>
+                    </div>
+
+                    <p class="cv-bio" id="prevBio">Votre description apparaîtra ici en temps réel...</p>
+
+                    <section class="cv-section">
+                        <h3>Expériences</h3>
+                        <div id="prevExperiences">Vos expériences apparaîtront ici.</div>
+                    </section>
+
+                    <section class="cv-section">
+                        <h3>Formation</h3>
+                        <div id="prevFormations">Vos formations apparaîtront ici.</div>
+                    </section>
+
+                    <div class="cv-colonnes">
+                        <section class="cv-section">
+                            <h3>Compétences</h3>
+                            <p id="prevSkills">[Vos compétences]</p>
+                        </section>
+                        <section class="cv-section">
+                            <h3>Langues</h3>
+                            <p id="prevLanguages">[Vos langues]</p>
+                        </section>
+                    </div>
+                </div>
             </div>
-            
-            <!-- Bouton de téléchargement -->
-            <button id="downloadBtn" class="btn-download">Télécharger mon CV (PDF)</button>
         </div>
     </div>
 
-    <!-- Script de liaison interactive et de téléchargement -->
+    <!-- Modèle d'une ligne dans le formulaire -->
+    <template id="modeleLigne">
+        <div class="ligne">
+            <input type="text" class="ligne-titre" placeholder="Intitulé" aria-label="Intitulé">
+            <input type="text" class="ligne-periode" placeholder="Période" aria-label="Période">
+            <input type="text" class="ligne-lieu" placeholder="Entreprise ou école" aria-label="Entreprise ou école">
+            <button type="button" class="btn-retirer">Retirer</button>
+        </div>
+    </template>
+
+    <!-- Modèle d'une ligne dans le CV -->
+    <template id="modeleLigneCv">
+        <div class="cv-ligne">
+            <span class="cv-periode"></span>
+            <div>
+                <strong class="cv-titre"></strong>
+                <span class="cv-lieu"></span>
+            </div>
+        </div>
+    </template>
+
     <script>
-        // Récupération des éléments du formulaire et de l'aperçu
-        const inputName = document.getElementById('inputName');
-        const prevName = document.getElementById('prevName');
+        // Relie un champ du formulaire à un élément du CV
+        function lierChamp(idChamp, idApercu) {
+            const champ = document.getElementById(idChamp);
+            const apercu = document.getElementById(idApercu);
+            const bloc = apercu.closest('.cv-section') || apercu;
+            const texteParDefaut = apercu.textContent;
 
-        const inputJob = document.getElementById('inputJob');
-        const prevJob = document.getElementById('prevJob');
+            function actualiser() {
+                const valeur = champ.value.trim();
+                apercu.textContent = valeur || texteParDefaut;
+                bloc.classList.toggle('vide', valeur === '');
+            }
 
-        const inputBio = document.getElementById('inputBio');
-        const prevBio = document.getElementById('prevBio');
+            champ.addEventListener('input', actualiser);
+            actualiser();
+        }
 
-        // Écouteurs d'événements pour la mise à jour en temps réel
-        inputName.addEventListener('keyup', (e) => {
-            prevName.textContent = e.target.value ? e.target.value : '[Votre Nom]';
-        });
+        // Gère une liste de lignes (expériences, formations)
+        function gererListe(idListe, idBouton, idApercu) {
+            const liste = document.getElementById(idListe);
+            const bouton = document.getElementById(idBouton);
+            const apercu = document.getElementById(idApercu);
+            const modeleLigne = document.getElementById('modeleLigne');
+            const modeleLigneCv = document.getElementById('modeleLigneCv');
+            const texteParDefaut = apercu.textContent;
 
-        inputJob.addEventListener('keyup', (e) => {
-            prevJob.textContent = e.target.value ? e.target.value : '[Votre Poste]';
-        });
+            function ajouterLigne() {
+                liste.appendChild(modeleLigne.content.cloneNode(true));
+            }
 
-        inputBio.addEventListener('keyup', (e) => {
-            prevBio.textContent = e.target.value ? e.target.value : 'Votre description apparaîtra ici en temps réel...';
-        });
+            function actualiser() {
+                apercu.textContent = '';
 
-        // Déclenchement du téléchargement (fenêtre d'impression du navigateur)
+                liste.querySelectorAll('.ligne').forEach((ligne) => {
+                    const titre = ligne.querySelector('.ligne-titre').value.trim();
+                    const periode = ligne.querySelector('.ligne-periode').value.trim();
+                    const lieu = ligne.querySelector('.ligne-lieu').value.trim();
+
+                    if (!titre && !periode && !lieu) return;
+
+                    const copie = modeleLigneCv.content.cloneNode(true);
+                    copie.querySelector('.cv-titre').textContent = titre;
+                    copie.querySelector('.cv-periode').textContent = periode;
+                    copie.querySelector('.cv-lieu').textContent = lieu;
+                    apercu.appendChild(copie);
+                });
+
+                const vide = apercu.children.length === 0;
+                if (vide) apercu.textContent = texteParDefaut;
+                apercu.closest('.cv-section').classList.toggle('vide', vide);
+            }
+
+            bouton.addEventListener('click', () => {
+                ajouterLigne();
+                liste.lastElementChild.querySelector('.ligne-titre').focus();
+            });
+
+            liste.addEventListener('input', actualiser);
+
+            liste.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-retirer')) {
+                    e.target.closest('.ligne').remove();
+                    actualiser();
+                }
+            });
+
+            ajouterLigne();
+            actualiser();
+        }
+
+        lierChamp('inputName', 'prevName');
+        lierChamp('inputJob', 'prevJob');
+        lierChamp('inputPhone', 'prevPhone');
+        lierChamp('inputEmail', 'prevEmail');
+        lierChamp('inputCity', 'prevCity');
+        lierChamp('inputBio', 'prevBio');
+        lierChamp('inputSkills', 'prevSkills');
+        lierChamp('inputLanguages', 'prevLanguages');
+
+        gererListe('listExperiences', 'addExperience', 'prevExperiences');
+        gererListe('listFormations', 'addFormation', 'prevFormations');
+
+        // Ouvre la fenêtre d'impression du navigateur
         document.getElementById('downloadBtn').addEventListener('click', () => {
             window.print();
         });
